@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LTS | Knowledge Base</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <a href="admin-page/admin.html" class="admin-link" title="Acesso Administrativo">
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path><path d="M8 11h8"></path><path d="M12 15V7"></path></svg>
+    </a>
+
+    <main class="container">
+        
+        <header class="main-header">
+            <div class="logo-area">
+                <div class="logo-icon">🚀</div>
+                <div class="logo-text"><h1>LTS Support</h1><span class="badge">Knowledge Base</span></div>
+            </div>
+            <p class="subtitle">Ferramenta de automação e padronização de chamados.</p>
+        </header>
+
+        <section class="search-section">
+            <div class="search-wrapper">
+                <svg class="search-icon" xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                <input type="text" id="searchInput" placeholder="Ex: New Hire, VPN, Login..." autocomplete="off">
+                <button id="clearSearch" class="btn-clear hidden" onclick="clearSearchInput()">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+                </button>
+                <div class="suggestions-box" id="suggestionsList"></div>
+            </div>
+        </section>
+
+        <section id="emptyState" class="hero-empty-state">
+            <div class="hero-content">
+                <div class="hero-illustration">👋</div>
+                <h2>Bem-vindo ao LTS Support</h2>
+                <p>Busque um tópico acima para carregar os templates.</p>
+            </div>
+        </section>
+
+        <section id="resultCard" class="result-card hidden">
+            <div class="result-header">
+                <div class="header-icon-box">📄</div>
+                <div class="header-content"><span class="label-tiny">Template Selecionado</span><h2 id="resShortDesc">...</h2></div>
+            </div>
+
+            <div class="table-container">
+                <table class="data-table">
+                    <thead><tr><th>Classification Type</th><th>Resolution / Item</th></tr></thead>
+                    <tbody><tr class="highlight-row"><td id="resClass">...</td><td id="resItem">...</td></tr></tbody>
+                </table>
+            </div>
+
+            <div class="tabs-container">
+                <div class="tabs-nav">
+                    <button class="tab-btn active" onclick="switchTab('tab-close', this)">Close Notes</button>
+                    <button class="tab-btn" onclick="switchTab('tab-work', this)">Work Notes</button>
+                    <button class="tab-btn" onclick="switchTab('tab-cust', this)">Customer Visible</button>
+                </div>
+
+                <div class="tabs-content-area">
+                    <div id="tab-close" class="tab-pane active fade-in">
+                        <div class="display-box scrollable" id="resCloseBody"></div>
+                        <button class="btn-copy" onclick="copyToClipboard('resCloseBody', this)">Copiar Close Notes</button>
+                    </div>
+                    <div id="tab-work" class="tab-pane fade-in">
+                        <div class="display-box scrollable" id="resWorkBody"></div>
+                        <button class="btn-copy" onclick="copyToClipboard('resWorkBody', this)">Copiar Work Notes</button>
+                    </div>
+                    <div id="tab-cust" class="tab-pane fade-in">
+                        <div class="display-box scrollable" id="resCustBody"></div>
+                        <button class="btn-copy" onclick="copyToClipboard('resCustBody', this)">Copiar Customer Visible</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <footer>
+            <p>LTS Knowledge Base &copy; 2026</p>
+        </footer>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
